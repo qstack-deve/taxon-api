@@ -8,15 +8,13 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",
-    "localhost,127.0.0.1"
-    "taxation-backend-uczl.onrender.com"
+    "localhost,127.0.0.1,taxation-backend-uczl.onrender.com"
 ).split(",")
 
 
 
 DATABASES = {
-
-    "default": dj_database_url.config(default=os.getenv("NEON_DB"))
+    "default": dj_database_url.config(default=os.getenv("DATABASE_URL") or os.getenv("NEON_DB"))
 }
 
 STORAGES = {
@@ -55,4 +53,7 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 USE_X_FORWARDED_HOST = True
 
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+# Use WhiteNoise storage for compressed static files with cache-friendly names
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
