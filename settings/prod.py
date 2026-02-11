@@ -8,7 +8,7 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,taxation-backend-uczl.onrender.com"
+    "localhost,127.0.0.1,taxon-api.onrender.com,taxon-web.vercel.app",
 ).split(",")
 
 
